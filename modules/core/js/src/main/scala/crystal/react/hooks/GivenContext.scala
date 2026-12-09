@@ -32,7 +32,7 @@ import japgolly.scalajs.react.feature.Context
  * }}}
  */
 trait GivenContext[C]:
-  /** Types to provide as givens, besides `C` itself. At most 22. */
+  /** Types to provide as givens, besides `C` itself. At most 22, each type only once. */
   type Givens <: Tuple
 
   def ctx: Context[C]
@@ -78,6 +78,10 @@ trait GivensOf[T <: Tuple]:
   def apply[A](t: T)(f: Out[A]): A
 
 object GivensOf:
+  given GivensOf[EmptyTuple] with
+    type Out[A] = A
+    def apply[A](t: EmptyTuple)(f: Out[A]): A = f
+
   given [T1]: GivensOf[Tuple1[T1]] with
     type Out[A] = T1 ?=> A
     def apply[A](t: Tuple1[T1])(f: Out[A]): A = f(using t._1)

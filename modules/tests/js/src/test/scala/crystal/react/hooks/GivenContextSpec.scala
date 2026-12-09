@@ -29,6 +29,17 @@ object GivenContextSpec:
   def useGreeting(times: Int)(using g: Greeter): HookResult[String] =
     useMemo(times)(n => List.fill(n)(g.greeting).mkString(" ")).map(_.value)
 
+  case class BareContext(name: String)
+
+  object BareContext extends GivenContext[BareContext]:
+    val ctx: Context[BareContext] = React.createContext(BareContext("bare"))
+
+    type Givens = EmptyTuple
+
+    def givens(c: BareContext): Givens = EmptyTuple
+
+  def bareName(using c: BareContext): String = c.name
+
   // Needs every given the context provides, and the context itself.
   def greet(using c: TestContext, g: Greeter, p: Punctuation): String =
     s"${g.greeting} ${c.name}${p.mark}"
@@ -73,6 +84,14 @@ class GivenContextSpec extends CatsEffectSuite:
 
     withRendered(comp()): d =>
       IO(d.innerHTML.assert("Hello Hello"))
+
+  test("useGivenContext - with no extra givens, still provides the context itself"):
+    val comp = ScalaFnComponent[Unit]: _ =>
+      for _ <- useGivenContext(BareContext)
+      yield <.div(bareName)
+
+    withRendered(comp()): d =>
+      IO(d.innerHTML.assert("bare"))
 
   test("withGivens - provides the givens of a context value outside a hook"):
     val c: TestContext = TestContext("block", Greeter("Hey"), Punctuation("."))
