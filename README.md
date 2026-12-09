@@ -475,6 +475,47 @@ Given a callback, returns a memoized version of it that won't be run more than o
   useThrottledCallbackWithDeps[D: Reusability](deps: => D)(spacedBy: FiniteDuration)(effect: D => IO[Unit]): Reusable[IO[Unit]]] (*)
 ```
 
+### `useGivenContext` / `GivenContext`
+
+A React context often carries services that the rest of the code takes as `using` parameters (a logger, clients). `GivenContext` makes them available as givens to everything after the hook in a `for` comprehension, with no `import ctx.given`.
+
+Extend `GivenContext[C]` in the companion object of the context class, list the types to provide in `Givens` (a tuple of up to 22) and their values, in the same order, in `givens`. The context value itself is always provided and must not be listed.
+
+```scala
+  case class AppContext(logger: Logger[IO], httpClient: HttpClient[IO])
+
+  object AppContext extends GivenContext[AppContext]:
+    val ctx: Context[AppContext] = React.createContext("AppContext", null)
+
+    type Givens = (Logger[IO], HttpClient[IO])
+
+    def givens(c: AppContext): Givens = (c.logger, c.httpClient)
+```
+
+```scala
+  useGivenContext[C](context: GivenContext[C])(using GivensOf[context.Givens]): GivenContextHook[C, ...] (*)
+  AppContext.withGivens[A](c: AppContext)(f: (AppContext, Logger[IO], HttpClient[IO]) ?=> A): A
+```
+
+`useGivenContext(AppContext)` takes the companion object and reads the context like `useContext(AppContext.ctx)` does. It must be bound in a generator, and only what comes after it sees the givens, so it normally goes first. `withGivens` provides the same givens for a context value at hand, for code outside a hook's `for` comprehension.
+
+A helper called from such a component asks for what it needs with a `using` clause, so nothing is passed by hand:
+
+```scala
+  def useGreeting(name: String)(using Logger[IO]): HookResult[Unit] =
+    useEffectOnMount(Logger[IO].info(s"Hello $name"))
+```
+
+#### Example:
+
+```scala
+  ScalaFnComponent[Props]: props =>
+    for
+      ctx <- useGivenContext(AppContext)
+      _   <- useEffectOnMount(Logger[IO].info("mounted")) // Logger[IO] comes from the context
+    yield ...
+```
+
 ### `scalajs-react` <-> `cats-effect` interop
 
 The `crystal.react.implicits.*` import will provide the following methods:
