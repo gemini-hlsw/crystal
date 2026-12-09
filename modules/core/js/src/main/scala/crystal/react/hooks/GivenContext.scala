@@ -100,68 +100,462 @@ object GivensOf:
 
   given [T1, T2, T3, T4, T5, T6]: GivensOf[(T1, T2, T3, T4, T5, T6)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6)
 
   given [T1, T2, T3, T4, T5, T6, T7]: GivensOf[(T1, T2, T3, T4, T5, T6, T7)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7)
 
   given [T1, T2, T3, T4, T5, T6, T7, T8]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8)
 
   given [T1, T2, T3, T4, T5, T6, T7, T8, T9]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9)
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10)
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11)
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12)
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13))(f: Out[A]): A =
+      f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13)
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14)
+    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14))(f: Out[A]): A =
+      f(using
+        t._1,
+        t._2,
+        t._3,
+        t._4,
+        t._5,
+        t._6,
+        t._7,
+        t._8,
+        t._9,
+        t._10,
+        t._11,
+        t._12,
+        t._13,
+        t._14
+      )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15)
+    def apply[A](
+      t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15)
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15
+    )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15, t._16)
+    def apply[A](
+      t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16)
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15,
+      t._16
+    )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17)] with
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17)] with
     type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15, t._16, t._17)
+    def apply[A](
+      t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17)
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15,
+      t._16,
+      t._17
+    )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18)] with
-    type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15, t._16, t._17, t._18)
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]
+    : GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18)]
+  with
+    type Out[A] =
+      (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18) ?=> A
+    def apply[A](
+      t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18)
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15,
+      t._16,
+      t._17,
+      t._18
+    )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19)] with
-    type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15, t._16, t._17, t._18, t._19)
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]
+    : GivensOf[
+      (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19)
+    ] with
+    type Out[A] =
+      (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19) ?=> A
+    def apply[A](
+      t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19)
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15,
+      t._16,
+      t._17,
+      t._18,
+      t._19
+    )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20)] with
-    type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15, t._16, t._17, t._18, t._19, t._20)
+  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20]
+    : GivensOf[
+      (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20)
+    ] with
+    type Out[A] = (
+      T1,
+      T2,
+      T3,
+      T4,
+      T5,
+      T6,
+      T7,
+      T8,
+      T9,
+      T10,
+      T11,
+      T12,
+      T13,
+      T14,
+      T15,
+      T16,
+      T17,
+      T18,
+      T19,
+      T20
+    ) ?=> A
+    def apply[A](
+      t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20)
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15,
+      t._16,
+      t._17,
+      t._18,
+      t._19,
+      t._20
+    )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21)] with
-    type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15, t._16, t._17, t._18, t._19, t._20, t._21)
+  given [
+    T1,
+    T2,
+    T3,
+    T4,
+    T5,
+    T6,
+    T7,
+    T8,
+    T9,
+    T10,
+    T11,
+    T12,
+    T13,
+    T14,
+    T15,
+    T16,
+    T17,
+    T18,
+    T19,
+    T20,
+    T21
+  ]: GivensOf[
+    (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21)
+  ] with
+    type Out[A] = (
+      T1,
+      T2,
+      T3,
+      T4,
+      T5,
+      T6,
+      T7,
+      T8,
+      T9,
+      T10,
+      T11,
+      T12,
+      T13,
+      T14,
+      T15,
+      T16,
+      T17,
+      T18,
+      T19,
+      T20,
+      T21
+    ) ?=> A
+    def apply[A](
+      t: (T1,
+          T2,
+          T3,
+          T4,
+          T5,
+          T6,
+          T7,
+          T8,
+          T9,
+          T10,
+          T11,
+          T12,
+          T13,
+          T14,
+          T15,
+          T16,
+          T17,
+          T18,
+          T19,
+          T20,
+          T21
+      )
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15,
+      t._16,
+      t._17,
+      t._18,
+      t._19,
+      t._20,
+      t._21
+    )
 
-  given [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22]: GivensOf[(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22)] with
-    type Out[A] = (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22) ?=> A
-    def apply[A](t: (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22))(f: Out[A]): A = f(using t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, t._9, t._10, t._11, t._12, t._13, t._14, t._15, t._16, t._17, t._18, t._19, t._20, t._21, t._22)
+  given [
+    T1,
+    T2,
+    T3,
+    T4,
+    T5,
+    T6,
+    T7,
+    T8,
+    T9,
+    T10,
+    T11,
+    T12,
+    T13,
+    T14,
+    T15,
+    T16,
+    T17,
+    T18,
+    T19,
+    T20,
+    T21,
+    T22
+  ]: GivensOf[
+    (T1,
+     T2,
+     T3,
+     T4,
+     T5,
+     T6,
+     T7,
+     T8,
+     T9,
+     T10,
+     T11,
+     T12,
+     T13,
+     T14,
+     T15,
+     T16,
+     T17,
+     T18,
+     T19,
+     T20,
+     T21,
+     T22
+    )
+  ] with
+    type Out[A] = (
+      T1,
+      T2,
+      T3,
+      T4,
+      T5,
+      T6,
+      T7,
+      T8,
+      T9,
+      T10,
+      T11,
+      T12,
+      T13,
+      T14,
+      T15,
+      T16,
+      T17,
+      T18,
+      T19,
+      T20,
+      T21,
+      T22
+    ) ?=> A
+    def apply[A](
+      t: (T1,
+          T2,
+          T3,
+          T4,
+          T5,
+          T6,
+          T7,
+          T8,
+          T9,
+          T10,
+          T11,
+          T12,
+          T13,
+          T14,
+          T15,
+          T16,
+          T17,
+          T18,
+          T19,
+          T20,
+          T21,
+          T22
+      )
+    )(f: Out[A]): A = f(using
+      t._1,
+      t._2,
+      t._3,
+      t._4,
+      t._5,
+      t._6,
+      t._7,
+      t._8,
+      t._9,
+      t._10,
+      t._11,
+      t._12,
+      t._13,
+      t._14,
+      t._15,
+      t._16,
+      t._17,
+      t._18,
+      t._19,
+      t._20,
+      t._21,
+      t._22
+    )
