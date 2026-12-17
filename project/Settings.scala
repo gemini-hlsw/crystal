@@ -12,7 +12,7 @@ object Settings {
     val fs2               = "3.16.0"
     val log4Cats          = "2.8.0"
     val monocle           = "3.3.0"
-    val mUnit             = "1.3.6"
+    val mUnit             = "1.3.7"
     val mUnitScalacheck   = "1.3.1"
     val mUnitCatsEffect   = "2.2.1"
     val scalaCheck        = "1.20.0"
