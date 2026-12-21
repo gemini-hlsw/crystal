@@ -1,15 +1,14 @@
 Global / onChangedBuildSource := ReloadOnSourceChanges
 
-ThisBuild / crossScalaVersions := List("3.3.9")
-ThisBuild / tlBaseVersion      := "0.51"
+ThisBuild / tlBaseVersion := "0.52"
 
 ThisBuild / tlCiReleaseBranches := Seq("master")
 
 ThisBuild / githubWorkflowBuildPreamble ++= Seq(
   WorkflowStep.Use(
-    UseRef.Public("actions", "setup-node", "v6"),
+    UseRef.Public("actions", "setup-node", "v7"),
     name = Some("Setup Node"),
-    params = Map("node-version" -> "24", "cache" -> "npm"),
+    params = Map("node-version" -> "26", "cache" -> "npm"),
     cond = Some("matrix.project == 'rootJS'")
   ),
   WorkflowStep.Run(List("npm ci"))
